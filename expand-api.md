@@ -35,13 +35,13 @@ from the specification rather than the file.
 
 ## Done: downstream
 
-PyShader builds against these tables as of PyShader `12569ab`. Spirv2PyShader's
+PySpirv builds against these tables as of PySpirv `12569ab`. Spirv2PySpirv's
 `modelName` names any known stage now. Its hand-written `hasResult(_:)`, which
 treated every opcode off its list as a value, is replaced by `hasResultType`.
 Once the barrier and demote opcodes had names, the hand-written version read
 them as values and trapped on the zero-operand ones.
 
-What PyShader can build on the full tables is in PyShader's own
+What PySpirv can build on the full tables is in PySpirv's own
 `expand-api.md`.
 
 ## Open: API shape, not table size
@@ -65,15 +65,15 @@ These change call sites rather than adding cases.
 4. **Context-dependent literals.** `OpConstant`'s value is one word or two
    depending on the type's bit width. `halfBits`/`floatFromHalfBits` cover
    16-bit; 64-bit has nothing on either side.
-5. **Header values are magic numbers elsewhere.** PyShader's
+5. **Header values are magic numbers elsewhere.** PySpirv's
    `SpirvModuleBuilder.build()` writes `0x0723_0203`, `0x0001_0000` and a
    generator word as literals. A `SpirvVersion` (1.0–1.6 as words) and a
    generator-id constant belong here.
 6. **No writer-side module layout.** The logical section order (capabilities →
    extensions → `OpExtInstImport` → `OpMemoryModel` → `OpEntryPoint` →
    execution modes → debug → annotations → types/constants/globals →
-   functions) lives in PyShader's builder. The ordering and header assembly
-   are generic; type/constant dedup and id allocation are PyShader's.
+   functions) lives in PySpirv's builder. The ordering and header assembly
+   are generic; type/constant dedup and id allocation are PySpirv's.
 7. **Other extended instruction sets.** Only GLSL.std.450 has a typed enum.
    `NonSemantic.DebugPrintf` is the one with obvious value (printf from a
    shader under test); `OpenCL.std` and `NonSemantic.Shader.DebugInfo100` are
@@ -82,7 +82,7 @@ These change call sites rather than adding cases.
 
 ## Open: tests that are missing
 
-- Round trip: read a PyShader-emitted `.spv`, re-emit it, compare words.
+- Round trip: read a PySpirv-emitted `.spv`, re-emit it, compare words.
 - Big-endian input — `SpirvModuleReader(data:)` byte-swaps but no test feeds
   it a swapped module.
 - Truncated/garbage edge cases beyond bad magic: zero word count, a count that
