@@ -279,7 +279,7 @@ struct GrammarTests {
     // Literal values from the SPIR-V specification, not read from the grammar file.
     @Test("values the specification fixes")
     func literals() {
-        // Core opcodes PyShader could not emit before.
+        // Core opcodes PySpirv could not emit before.
         #expect(SpirvOp.opIAddCarry.rawValue == 149)
         #expect(SpirvOp.opBitFieldInsert.rawValue == 201)
         #expect(SpirvOp.opBitCount.rawValue == 205)
@@ -354,7 +354,7 @@ struct GrammarTests {
         #expect(SpirvCapability.storageUniform16 == .uniformAndStorageBuffer16BitAccess)
     }
 
-    @Test("the names PyShader already uses keep their values")
+    @Test("the names PySpirv already uses keep their values")
     func downstreamNames() {
         #expect(SpirvStorageClass.private.rawValue == 6)
         #expect(SpirvStorageClass.storageBuffer.rawValue == 12)

@@ -2,7 +2,7 @@
 
 The SPIR-V opcode tables, instruction encoding and a word-stream reader, as a
 small Swift package with no dependencies. Extracted from
-[PyShader](https://github.com/NucleantUI/PyShader), which emits SPIR-V, and
+[PySpirv](https://github.com/NucleantUI/PySpirv), which emits SPIR-V, and
 used by anything that needs to write or read a module without pulling in a
 compiler.
 
